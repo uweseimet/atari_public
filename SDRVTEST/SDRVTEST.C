@@ -88,9 +88,9 @@ static void printStatusError(LONG);
 static void printApiError(LONG);
 static void printRawData(UBYTE *, int, int, const char *);
 static void printDeviceError(UWORD, const char *, ...);
-void checkBlockDescriptorLength(UWORD);
-static char *DULongToString(const D_ULONG *);
 static ULONG DivMod10(D_ULONG *);
+void checkBlockDescriptorLength(UWORD);
+char *DULongToString(const D_ULONG *);
 
 
 static int scsiLevel = -1;
