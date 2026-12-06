@@ -2,51 +2,53 @@ NF_SCSI - SCSI Driver for Hatari and ARAnyM
 -------------------------------------------
 
 The SCSI Driver standard is an open software interface for the Atari and was
-initiated by Steffen Engel.
-This is the TOS part of the SCSI Driver for Hatari and ARAnyM.
+specified by Steffen Engel.
+NF_SCSI is the TOS part of the SCSI Driver for Hatari and ARAnyM.
 
 --
 
 The SCSI Driver for Hatari and ARAnyM implements a SCSI Driver on top of
 the Linux SG 3 driver interface. With this driver, Atari software running
-in Hatari or ARAnyM can access devices (SCSI, IDE, SATA, USB) managed by the
-Linux SG driver. (Note that NVMe is not supported by the SG driver.)
-The Linux user needs the proper permissions to access the SG device files
-/dev/sg*. Depending on the Linux distribution, you may have to a member of
-the groups 'disk' and 'cdrom', for instance.
+in Hatari or ARAnyM can access devices (IDE, SATA, USB, SCSI) managed by the
+Linux SG driver. NVMe drives require a USB adapter.
+The Linux user needs the proper access permissions for the SG device files
+/dev/sg*. Depending on the Linux distribution, you may have to be a member
+of the groups 'disk' and 'cdrom', for instance.
 
-The SCSI Driver for Hatari and ARAnyM implements the SCSI Driver interface
-version 1.01. It consists of two software components:
+The SCSI Driver for Hatari and ARAnyM implements the latest SCSI Driver
+interface, which is version 1.01. The driver consists of two software
+components:
 
 1. Native SCSI Driver host implementation, which for Linux is provided by
-   Hatari and ARAnyM. It maps SCSI Driver calls to Linux driver calls.
-   In order to run the SCSI Driver stub for TOS on other platforms than
-   Linux, this is the code that has to be ported.
+   Hatari and ARAnyM. It maps SCSI Driver calls to Linux SG driver calls.
+   To run the SCSI Driver stub for TOS on other platforms than Linux, this
+   is the code that has to be ported.
 2. SCSI Driver stub for TOS, NF_SCSI.PRG. This component uses the NatFeats
    interface of Hatari or ARAnyM to call the host driver. The stub is
    independent of the host platform.
 
-In order to install the SCSI Driver either launch NF_SCSI.PRG, e.g. from the
-AUTO folder of an emulated GEMDOS drive, or place the NF_SCSI driver as
-HDDRIVER module HDDRMOD0.SYS in the root directory of the boot drive image.
+To install the SCSI Driver, either launch NF_SCSI.PRG, e.g. from the AUTO
+folder of an emulated GEMDOS drive, or place the NF_SCSI driver as HDDRIVER
+module HDDRMOD0.SYS in the root directory of the boot drive image.
 NF_SCSI establishes two SCSI Driver buses with bus IDs 30 and 31. Optionally,
 a different bus start ID can be passed as an argument when launching NF_SCSI.
 The first bus is called "Linux SCSI (Bus A)" and maps the Linux devices
-/dev/sg0 up to /dev/sg7. The second bus "Linux SCSI (Bus B)" maps /dev/sg8
-up to /dev/sg15.
+/dev/sg0 up to /dev/sg7. The second bus, called "Linux SCSI (Bus B)", maps
+/dev/sg8 up to /dev/sg15.
 Mapping more than 8 devices to the same bus would have caused (compatibility)
-issues with mapping the device IDs to XHDI major device numbers. This is why
+issues when mapping the device IDs to XHDI major device numbers. This is why
 the approach with two buses has been taken.
 
 The SCSI Driver provides low level device access for software that is aware
 of SCSI Drivers, like HDDRIVER, HDDRUTIL, DISKUS, ExtenDOS, GEMAR, the
-Atari drivers for the DaynaPort or the SCSI2Pi client tools. In order to get
-direct access to mass storage devices on filesystem level, an Atari hard
+Atari drivers for the DaynaPort, or the SCSI2Pi client tools. In order to
+get direct access to mass storage devices on filesystem level, an Atari hard
 disk driver with SCSI Driver support has to be run, e.g. HDDRIVER.
 
 HDDRIVER automatically provides XHDI functionality for all mass storage
-devices managed by SCSI Drivers that were launched before HDDRIVER. XHDI
-major device IDs are mapped to SCSI Driver bus and device IDs like this:
+devices managed by SCSI Drivers, provided that these SCSI Drivers were
+launched before HDDRIVER. XHDI major device IDs are by convention mapped to
+SCSI Driver bus and device IDs like this:
 
 XHDI major device ID = 8 * SCSI Driver bus ID + SCSI Driver device ID
 
@@ -62,6 +64,8 @@ as the SCSI Driver version.) Only when the host implementation and the TOS
 stub interface version match, the stub can be installed. The format of the
 version string is MAJOR.MINOR, coded as a 16 bit value. 0x0102, for instance,
 means version 1.02.
+This call may not be idempotent, and therefore may only be used once,
+usually during stub initialization.
 
 2. SCSI_INTERFACE_FEATURES
 
@@ -76,12 +80,12 @@ The host implementations of the corresponding SCSI Driver calls.
 4. SCSI_INOUT
 
 The host implementation of the SCSI Driver's In() and Out() calls. Except for
-the data flow direction flag both calls are identical, so that they can be
+the data flow direction flag, both calls are identical, so that they can be
 mapped to the same interface call.
 
-All SCSI Driver calls not listed above are implemented by the TOS stub.
+All SCSI Driver calls not listed above are implemented by the TOS stub only.
 Please refer to the source code (Hatari or ARAnyM, as well as the TOS stub)
 for details.
 
 
-  Uwe.Seimet@seimet.de, 2026-10-22
+  Uwe.Seimet@seimet.de, 2026-12-06
