@@ -57,15 +57,15 @@ XHDI major device ID = 8 * SCSI Driver bus ID + SCSI Driver device ID
 The NatFeats-based interface between the TOS stub and the host driver
 implementation consists of these calls (NatFeats sub-ids):
 
-1. SCSI_INTERFACE_VERSION
+1. SCSI_INTERFACE_INIT
 
-Returns the driver interface version number. (Note that this is not the same
-as the SCSI Driver version.) Only when the host implementation and the TOS
-stub interface version match, the stub can be installed. The format of the
-version string is MAJOR.MINOR, coded as a 16 bit value. 0x0102, for instance,
-means version 1.02.
-This call may not be idempotent, and therefore may only be used once,
-usually during stub initialization.
+Initializes the host driver and returns the driver interface version number.
+(Note that this is not the same as the SCSI Driver version.) Only when the
+host implementation and the TOS stub interface version match, the stub can
+be installed. The format of the version string is MAJOR.MINOR, coded as a
+16-bit value. 0x0102, for instance, means version 1.02.
+The TOS stub must call this function during its initialization. It may only
+be called once.
 
 2. SCSI_INTERFACE_FEATURES
 
