@@ -1,10 +1,10 @@
-/******************************************/
-/* SCSI Driver for Hatari and ARAnyM 1.23 */
-/*                                        */
-/* (C) 2016-2026 Uwe Seimet               */
-/******************************************/
+/*******************************************/
+/* SCSI Driver for Hatari and ARAnyM 1.24b */
+/*                                         */
+/* (C) 2016-2026 Uwe Seimet                */
+/*******************************************/
 
-#define VERSION "1.23"
+#define VERSION "1.24"
 
 
 #include <stdio.h>
@@ -83,7 +83,7 @@ tScsiCall myScsiCall = {
 
 
 enum SCSIDRV_OPERATIONS {
-	SCSI_INTERFACE_VERSION,
+	SCSI_INTERFACE_INIT,
 	SCSI_INTERFACE_FEATURES,
 	SCSI_INQUIRE_BUS,
 	SCSI_OPEN,
@@ -132,7 +132,7 @@ main(WORD argc, const char *argv[])
 		return terminate();
 	}
 
-	interfaceVersion = (UWORD)nfCall(id | SCSI_INTERFACE_VERSION);
+	interfaceVersion = (UWORD)nfCall(id | SCSI_INTERFACE_INIT);
 	if(interfaceVersion != INTERFACE_VERSION) {
 		printf("\nSCSI Driver interface version mismatch,\n"
 			"native version is %u.%02u, local version is %u.%02u\n"
