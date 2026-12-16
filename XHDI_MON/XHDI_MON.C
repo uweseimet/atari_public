@@ -1,5 +1,5 @@
-/****************************/
-/* XHDI_MON 1.30            */
+/**************************^*/
+/* XHDI_MON 1.31 beta       */
 /*                          */
 /* (C) 1999-2026 Uwe Seimet */
 /****************************/
@@ -110,7 +110,7 @@ main(WORD argc, const char *argv[])
 		return;
 	}
 
-	printf("\n\x1b\x70XHDI_MON V1.30\x1b\x71");
+	printf("\n\x1b\x70XHDI_MON V1.31b\x1b\x71");
 	printf("\n½ 1999-2026 Uwe Seimet\n");
 
 	Ptermres(_PgmSize, 0);
@@ -748,29 +748,29 @@ prres(LONG res)
 void
 prflags(char *str, ULONG flags)
 {
-	strcat(str, "  device_flags");
+	strcat(str, "  device_flags ");
 
 	if(flags & 0xe000000fL) {
 		if(flags & 0x01) {
-			strcat(str, "  XH_TARGET_STOPPABLE");
+			strcat(str, " XH_TARGET_STOPPABLE ");
 		}
 		if(flags & 0x02) {
-			strcat(str, "  XH_TARGET_REMOVABLE");
+			strcat(str, " XH_TARGET_REMOVABLE ");
 		}
 		if(flags & 0x04) {
-			strcat(str, "  XH_TARGET_LOCKABLE");
+			strcat(str, " XH_TARGET_LOCKABLE ");
 		}
 		if(flags & 0x08) {
-			strcat(str, "  XH_TARGET_EJECTABLE");
+			strcat(str, " XH_TARGET_EJECTABLE ");
 		}
 		if(flags & 0x20000000L) {
-			strcat(str, "  XH_TARGET_LOCKED");
+			strcat(str, " XH_TARGET_LOCKED ");
 		}
 		if(flags & 0x40000000L) {
-			strcat(str, "  XH_TARGET_STOPPED");
+			strcat(str, " XH_TARGET_STOPPED ");
 		}
 		if(flags & 0x80000000L) {
-			strcat(str, "  XH_TARGET_RESERVED");
+			strcat(str, " XH_TARGET_RESERVED ");
 		}
 	}
 	else {
